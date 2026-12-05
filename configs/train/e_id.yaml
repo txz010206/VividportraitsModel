@@ -1,0 +1,31 @@
+model:
+  input_resolution: 512
+  patch_size: 32
+  d_model: 768
+  n_head: 8
+  layers: 12
+  output_dim: 20
+  pool_type: 'linear'
+  skip_cls: True
+
+train:
+  lr: 1.0e-4
+  batch_size: 2
+  val_batch_size: 2
+  epoch: 200
+
+  weight:
+    same: 1
+    diff: 0.5
+    margin: 1
+
+dataset:
+  img_w: 512
+  img_h: 512
+  samples: 6
+
+val_dataset:
+  img_w: 512
+  img_h: 512
+  samples: 6
+  limit: [10000, 11000]
